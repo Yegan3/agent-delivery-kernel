@@ -120,6 +120,19 @@ class TestAgentKit(unittest.TestCase):
         self.assertEqual(out["route"], "need_clarify")
         self.assertIn("补对象", out["ask"])
 
+    def test_english_report_query_out_of_scope(self):
+        """中英双语词表：英文报表请求同样应被拒绝并指向 report-kit。"""
+        r = run("agent-kit/demo.py", "--q", "show me the yield dashboard")
+        out = json.loads(r.stdout)
+        self.assertTrue(out["out_of_scope"])
+        self.assertEqual(out["suggest"], "mes-report-kit")
+
+    def test_english_triage_query_routes(self):
+        r = run("agent-kit/demo.py", "--q", "why is this barcode stuck")
+        out = json.loads(r.stdout)
+        self.assertEqual(out["route"], "mode3-triage")
+        self.assertFalse(out["out_of_scope"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

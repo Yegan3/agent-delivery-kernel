@@ -2,6 +2,10 @@
 
 > 把「MES 报障靠老师傅拍脑袋」变成「七步证据链 + 短板法」：结论要么有证据，要么明说下不了。
 
+> **In English:** An incident-triage chain for MES. Confidence equals the weakest link, not the average.
+> If step 2 (forensics) yields no real data rows, the engine refuses to conclude — regardless of how strong
+> the other evidence looks. Missing inputs degrade specific steps and are reported one by one, never skipped.
+
 ## 现场问题
 
 产线报「这个条码过站不了」「记录提交了却查不到」「锁定没生效」，常见处理是凭经验推演：

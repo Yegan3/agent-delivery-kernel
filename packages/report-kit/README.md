@@ -2,6 +2,11 @@
 
 > 报表交付从「口径靠猜、打包靠手、版本被拒」变成「口径逐条确认 → 代建环境 → 代打包 → 三点自检」。
 
+> **In English:** A three-piece report delivery engine (jar + static HTML + field list). Every metric
+> definition must carry a business sign-off and an expected row shape before generation; one incomplete
+> definition blocks the whole batch. The agent bootstraps the build environment, bumps the version from the
+> project build config, packages the jar, and runs a three-point self-check. Packaging is not deployment.
+
 ## 现场问题
 
 新建一个报表看板，典型卡点有三个：

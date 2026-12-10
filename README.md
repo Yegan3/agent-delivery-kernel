@@ -1,105 +1,124 @@
-# 可复用 AI 交付内核 · 一内核四形态
+# Reusable AI Delivery Kernel · One Kernel, Four Forms
 
-> 一个用**合成数据**从零重写的演示仓库：把「一次性的 Agent 交付」做成可复用的确定性内核，
-> 再按四个真实场景裁成四个交付形态。
-> **无客户名、无真实表名/字段/码值、无业务口径、无连接信息**；所有示例值均为合成。
+**English** | [简体中文](README.zh-CN.md)
 
-## 这个仓库回答一个问题
+> A from-scratch demo repository built on **synthetic data**: turning one-off Agent deliveries into a
+> reusable, deterministic kernel, then shaping that kernel into four real-world delivery forms.
+>
+> **No client names, no real table/field/enum values, no business definitions, no connection details.**
+> Every example value is synthetic.
 
-同一个团队里，排查、报表、开发、平台配置四类任务，如果各写一套 Agent 规则，会得到四份互相漂移的标准：
-排查说「证据不足不下结论」，报表说「先做出来再对」，开发说「凭工程常识推断」。
-换个问法，同一份数据的结论就不一样。
+## The question this repo answers
 
-本仓库的做法：**契约只写一份，流程按形态各走各的。**
+In one team, four kinds of work — incident triage, reporting, development, platform configuration — often
+end up with four separate sets of Agent rules. Those rules drift: triage says "never conclude without
+evidence", reporting says "ship it first and reconcile later", development says "infer from general
+engineering sense". Ask the same question differently and you get a different answer from the same data.
 
-## 四个形态（每个都有可跑 demo）
+This repo takes the opposite approach: **write the contract once, let each form own its own workflow.**
 
-| 形态 | 一句话 | 核心机制 | 跑它 |
+## Four forms (each has a runnable demo)
+
+| Form | What it is | Core mechanism | Try it |
 |---|---|---|---|
-| [triage-kit](packages/triage-kit/) | 排查证据链 | 置信度 = 最弱环节；无数据行不下结论 | `python packages/triage-kit/demo.py --sample --weak` |
-| [report-kit](packages/report-kit/) | 报表三件套交付 | 口径确认门；代建环境 + 代打包 + 三点自检 | `python packages/report-kit/demo.py --sample` |
-| [insight-kit](packages/insight-kit/) | 管理层只读分析 | 每条结论带证据等级；不够进「待核实」 | `python packages/insight-kit/demo.py --sample` |
-| [agent-kit](packages/agent-kit/) | 四形态内核 | 步数自由、契约统一；越界拒绝 | `python packages/agent-kit/demo.py --q "帮我做个看板"` |
+| [triage-kit](packages/triage-kit/) | Incident triage chain | Confidence = the weakest link; no conclusion without real data rows | `python packages/triage-kit/demo.py --sample --weak` |
+| [report-kit](packages/report-kit/) | Three-piece report delivery | Metric-definition gate; environment bootstrap + auto-build + three-point self-check | `python packages/report-kit/demo.py --sample` |
+| [insight-kit](packages/insight-kit/) | Read-only executive analysis | Every conclusion graded by evidence level; weak ones go to "pending review" | `python packages/insight-kit/demo.py --sample` |
+| [agent-kit](packages/agent-kit/) | The four-form kernel | Free step count, unified contract; explicit out-of-scope refusal | `python packages/agent-kit/demo.py --q "show me the yield dashboard"` |
 
-四个 demo 都是零依赖（只用标准库）、可独立运行、带**负向用例**（该拒绝的时候确实拒绝）。
+All demos are dependency-free (standard library only), run standalone, and ship with **negative test cases** —
+they actually refuse when they should.
 
-## 「一内核」指什么
-
-```
-统一契约（四形态共用）
-├── 统一信封：step / status / reason / data / generated_at
-├── 证据分级：sql 1.00 > snapshot 0.95 > ast 0.90 > registry 0.85 > inferred 0.60 > llm 0.30
-├── 短板法：结论置信度 = 最弱环节，且低于门禁只澄清不下结论
-├── 降级矩阵：缺什么降什么，逐条报出，禁止静默跳过
-├── 只读铁律：探针仅 SELECT，写操作由人执行
-└── 能力清单：新增能力只加一条登记，内核脚本零改动
-```
-
-形态之间只差「流程定义」：排查走七步、报表走生成链、分析走结论分级、全量版走路由。
-**新增形态不需要改内核。**
-
-## 仓库结构
+## What "one kernel" means
 
 ```
-kernel 能力层
-├── schemas/capabilities.yaml     声明式能力清单（差集 / 任务单的输入）
-├── scripts/kernel.py             一句话入口：只读体检 / 差集 / 断点状态位 / 收口断言
-└── tests/test_kernel.py          零依赖回归（只读安全 / 差集 / 断点 / 收口 / 可扩展）
-
-四形态
-├── packages/triage-kit/          排查证据链（demo + README）
-├── packages/report-kit/          报表三件套交付
-├── packages/insight-kit/         管理层只读分析
-└── packages/agent-kit/           四形态内核与路由
-
-工程说明
-├── docs/ADR-001-monorepo.md      为什么用 monorepo 而不是四个独立仓库
-├── docs/compliance.md            公开仓库的脱敏边界
-└── examples/                     合成工作目录与自用实证模板
+Shared contract (used by all four forms)
+├── Unified envelope: step / status / reason / data / generated_at
+├── Evidence levels: sql 1.00 > snapshot 0.95 > ast 0.90 > registry 0.85 > inferred 0.60 > llm 0.30
+├── Weakest-link scoring: confidence = min(evidence), below the gate → clarify, never conclude
+├── Degradation matrix: name what is missing, step by step; never skip silently
+├── Read-only invariant: probes are SELECT-only; writes are executed by humans
+└── Capability manifest: adding a capability is one declarative entry; kernel code stays untouched
 ```
 
-## 快速开始
+Forms differ only in their **workflow definition**: triage runs seven steps, reporting runs a generation
+chain, analysis runs conclusion grading, the full kit routes between all of them.
+**A new form requires zero kernel changes.**
+
+## Repository layout
+
+```
+Kernel layer
+├── schemas/capabilities.yaml     Declarative capability manifest (input for diff / task cards)
+├── scripts/kernel.py             One entry point: read-only audit / gap diff / checkpoints / finalize
+└── tests/test_kernel.py          Dependency-free regression (read-only safety / diff / resume / finalize)
+
+Four forms
+├── packages/triage-kit/          Incident triage chain (demo + README)
+├── packages/report-kit/          Three-piece report delivery
+├── packages/insight-kit/         Read-only executive analysis
+└── packages/agent-kit/           The four-form kernel and routing
+
+Engineering notes
+├── docs/ADR-001-monorepo.md      Why one monorepo instead of four repositories
+├── docs/compliance.md            Redaction boundary for a public repo
+└── examples/                     Synthetic workdir and a self-use evidence template
+```
+
+## Quick start
 
 ```bash
-# 内核：只读体检，不写任何文件
+# Kernel: read-only audit, writes nothing
 cp -r examples/workdir /tmp/demo-workdir
 python scripts/kernel.py --workdir /tmp/demo-workdir --json
 
-# 记录断点（只有显式 --step 才落状态）
+# Record a checkpoint (state is written only on explicit --step)
 python scripts/kernel.py --workdir /tmp/demo-workdir \
   --step example_channel:probe:blocked --note "endpoint_unreachable" --json
 
-# 收口断言（能力未就绪时返回 blocked，不谎报完成）
+# Finalization assertions (returns blocked instead of claiming success)
 python scripts/kernel.py --workdir /tmp/demo-workdir --finalize --json
 
-# 全量回归
+# Full regression
 python -m unittest discover -s tests -v
 ```
 
-## 核心取舍（面试可讲）
+## Design trade-offs (interview-ready)
 
-1. **状态拆三态，不是一个字段**：把「用户是否决定接入」（持久）和「当前通不通」（运行时）混成一格，
-   探测失败就只能清空字段 → 被当成「没选过」→ 新能力静默跳过。
-2. **任务单自包含**：旧会话上下文锁死在启动那一刻，光在新版规则里写指令它读不到；
-   所以把流程输出成带命令与续跑点的任务单，执行方照单执行。
-3. **收口不是终点，是判据**：受保护文件哈希不变、coverage 不变、能力就绪或明确 declined，三项同时满足。
-4. **置信度取最小值**：平均值会让「三个强证据 + 一个瞎猜」看起来可信。
-5. **越界拒绝是能力，不是缺陷**：单形态包明确说「这不是我该做的」，比勉强答一个更可靠。
+1. **Three states, not one field.** Mixing "did the user decide to opt in" (persistent) with "is it
+   reachable right now" (runtime) into one field means a failed probe wipes the field → treated as
+   "never chosen" → the capability is silently skipped.
+2. **Self-contained task cards.** An old session's context is frozen at startup; rules written only in the
+   new version are invisible to it. So the workflow is emitted as a task card with every command and resume
+   point, executed verbatim.
+3. **Finalize is a verdict, not a milestone.** It requires unchanged hashes of protected files, unchanged
+   coverage, and every capability either ready or explicitly declined — all three at once.
+4. **Confidence is the minimum, not the mean.** Averaging makes "three strong signals plus one guess" look
+   trustworthy.
+5. **Refusal is a feature.** A single-form package that says "this is not my job" is more reliable than one
+   that half-answers everything.
 
-## 为什么是 monorepo
+## Why a monorepo
 
-四个形态共用同一份契约与内核脚本。拆成四个独立仓库，就要维护四份同步、跑四套回归、
-做四遍脱敏 —— 而这正是「换项目内核改动数 = 0」这条验收标准要避免的。
-决策记录见 [docs/ADR-001-monorepo.md](docs/ADR-001-monorepo.md)。
-若将来确实需要独立仓库，可以用 `git subtree split` 按目录拆出，前期不必付代价。
+All four forms share the same contract and kernel scripts. Four separate repositories would mean four copies
+to keep in sync, four regression suites, and four redaction passes — exactly what the
+"zero kernel changes per project" acceptance criterion exists to prevent.
+See [docs/ADR-001-monorepo.md](docs/ADR-001-monorepo.md).
+If independent repositories are ever needed, `git subtree split -P packages/xxx` extracts them without
+paying that cost upfront.
 
-## 证据等级说明（诚实边界）
+## Scope and honesty
 
-本仓库证明的是**工程可靠性与可复用设计**（负向测试、断点续跑、收口断言、加能力零改动），
-不是生产环境成效。演示数据全部合成，不含任何真实业务结果；实际成效需要上线后跟踪采集，
-模板见 `examples/self-use-log.csv`。
+This repository demonstrates **engineering reliability and reusable design** — negative-path tests,
+resumable checkpoints, finalization assertions, and adding capabilities without touching kernel code.
+It does **not** demonstrate production outcomes. All demo data is synthetic; real-world results require
+post-deployment tracking, for which `examples/self-use-log.csv` is the template.
 
-公开仓库的脱敏边界（哪些能进、哪些绝不进）见 [docs/compliance.md](docs/compliance.md)。
+The redaction boundary (what may enter a public repo and what never does) is documented in
+[docs/compliance.md](docs/compliance.md).
+
+> Package-level READMEs and code comments are currently in Chinese. Architecture decisions, the compliance
+> boundary, and this overview are available in English.
 
 ## License
 

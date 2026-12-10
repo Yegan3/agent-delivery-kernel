@@ -2,6 +2,10 @@
 
 > 给领导看的数字，每条都要能回答「凭什么」；答不出来的，进「待核实」，不进结论区。
 
+> **In English:** A read-only analysis assistant for management. Every conclusion carries an evidence level
+> (SQL 1.00 → LLM 0.30). Conclusions below the gate, or without a traceable evidence reference, go into a
+> separate "pending review" bucket and are never written as facts. No write path by design.
+
 ## 现场问题
 
 周会上报一个「良率下降 3.2 个点」，领导问「哪来的」——

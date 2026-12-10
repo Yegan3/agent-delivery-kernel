@@ -2,6 +2,11 @@
 
 > 排查 / 报表 / 开发 / 平台配置共用一套契约：步数自由、契约统一；换项目内核改动数 = 0。
 
+> **In English:** The four-form kernel. Four delivery forms share one contract (unified envelope, evidence
+> levels, weakest-link scoring, degradation matrix, read-only invariant) while owning their own workflows.
+> Routing priority: triage > platform config > development > reporting. Out-of-scope requests are refused
+> with a pointer to the form that should handle them.
+
 ## 为什么需要内核
 
 四个场景如果各写一套，会得到四份互相漂移的规则：
