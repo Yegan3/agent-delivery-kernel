@@ -99,6 +99,8 @@ python -m unittest discover -s tests -v
 不是生产环境成效。演示数据全部合成，不含任何真实业务结果；实际成效需要上线后跟踪采集，
 模板见 `examples/self-use-log.csv`。
 
+公开仓库的脱敏边界（哪些能进、哪些绝不进）见 [docs/compliance.md](docs/compliance.md)。
+
 ## License
 
 MIT
