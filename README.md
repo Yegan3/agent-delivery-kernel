@@ -21,13 +21,28 @@ This repo takes the opposite approach: **write the contract once, let each form 
 
 | Form | What it is | Core mechanism | Try it |
 |---|---|---|---|
-| [triage-kit](packages/triage-kit/) | Incident triage chain | Confidence = the weakest link; no conclusion without real data rows | `python packages/triage-kit/demo.py --sample --weak` |
-| [report-kit](packages/report-kit/) | Three-piece report delivery | Metric-definition gate; environment bootstrap + auto-build + three-point self-check | `python packages/report-kit/demo.py --sample` |
-| [insight-kit](packages/insight-kit/) | Read-only executive analysis | Every conclusion graded by evidence level; weak ones go to "pending review" | `python packages/insight-kit/demo.py --sample` |
-| [agent-kit](packages/agent-kit/) | The four-form kernel | Free step count, unified contract; explicit out-of-scope refusal | `python packages/agent-kit/demo.py --q "show me the yield dashboard"` |
+| [mes-triage-kit](packages/mes-triage-kit/) | Incident triage chain | Confidence = the weakest link; no conclusion without real data rows | `python packages/mes-triage-kit/demo.py --sample --weak` |
+| [mes-report-kit](packages/mes-report-kit/) | Three-piece report delivery | Metric-definition gate; environment bootstrap + auto-build + three-point self-check | `python packages/mes-report-kit/demo.py --sample` |
+| [mes-insight-kit](packages/mes-insight-kit/) | Read-only executive analysis | Every conclusion graded by evidence level; weak ones go to "pending review" | `python packages/mes-insight-kit/demo.py --sample` |
+| [mes-agent-kit](packages/mes-agent-kit/) | The four-form kernel | Free step count, unified contract; explicit out-of-scope refusal | `python packages/mes-agent-kit/demo.py --q "show me the yield dashboard"` |
 
 All demos are dependency-free (standard library only), run standalone, and ship with **negative test cases** —
 they actually refuse when they should.
+
+### Version map (public demo ↔ local production package)
+
+This repo shows **redacted demos**, not the production packages. Directory names match the production
+`plugin.json: name`; the version column is the production package this demo corresponds to.
+
+| Public package dir | Production package | Production version | What is public here |
+|---|---|---|---|
+| `packages/mes-agent-kit` | `mes-agent-kit` | v0.14.0 | Architecture & contract demo only |
+| `packages/mes-triage-kit` | `mes-triage-kit` | v0.1.0 | Weakest-link scoring demo |
+| `packages/mes-report-kit` | `mes-report-kit` | v0.1.0 | Metric-definition gate demo |
+| `packages/mes-insight-kit` | `mes-insight-kit` | v0.1.0 | Evidence-grading demo |
+
+Production packages contain platform-specific specs and are **never** published here. See
+[docs/compliance.md](docs/compliance.md).
 
 ## What "one kernel" means
 
@@ -54,10 +69,10 @@ Kernel layer
 └── tests/test_kernel.py          Dependency-free regression (read-only safety / diff / resume / finalize)
 
 Four forms
-├── packages/triage-kit/          Incident triage chain (demo + README)
-├── packages/report-kit/          Three-piece report delivery
-├── packages/insight-kit/         Read-only executive analysis
-└── packages/agent-kit/           The four-form kernel and routing
+├── packages/mes-triage-kit/          Incident triage chain (demo + README)
+├── packages/mes-report-kit/          Three-piece report delivery
+├── packages/mes-insight-kit/         Read-only executive analysis
+└── packages/mes-agent-kit/           The four-form kernel and routing
 
 Engineering notes
 ├── docs/ADR-001-monorepo.md      Why one monorepo instead of four repositories

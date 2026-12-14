@@ -18,12 +18,25 @@
 
 | 形态 | 一句话 | 核心机制 | 跑它 |
 |---|---|---|---|
-| [triage-kit](packages/triage-kit/) | 排查证据链 | 置信度 = 最弱环节；无数据行不下结论 | `python packages/triage-kit/demo.py --sample --weak` |
-| [report-kit](packages/report-kit/) | 报表三件套交付 | 口径确认门；代建环境 + 代打包 + 三点自检 | `python packages/report-kit/demo.py --sample` |
-| [insight-kit](packages/insight-kit/) | 管理层只读分析 | 每条结论带证据等级；不够进「待核实」 | `python packages/insight-kit/demo.py --sample` |
-| [agent-kit](packages/agent-kit/) | 四形态内核 | 步数自由、契约统一；越界拒绝 | `python packages/agent-kit/demo.py --q "帮我做个看板"` |
+| [mes-triage-kit](packages/mes-triage-kit/) | 排查证据链 | 置信度 = 最弱环节；无数据行不下结论 | `python packages/mes-triage-kit/demo.py --sample --weak` |
+| [mes-report-kit](packages/mes-report-kit/) | 报表三件套交付 | 口径确认门；代建环境 + 代打包 + 三点自检 | `python packages/mes-report-kit/demo.py --sample` |
+| [mes-insight-kit](packages/mes-insight-kit/) | 管理层只读分析 | 每条结论带证据等级；不够进「待核实」 | `python packages/mes-insight-kit/demo.py --sample` |
+| [mes-agent-kit](packages/mes-agent-kit/) | 四形态内核 | 步数自由、契约统一；越界拒绝 | `python packages/mes-agent-kit/demo.py --q "帮我做个看板"` |
 
 四个 demo 都是零依赖（只用标准库）、可独立运行、带**负向用例**（该拒绝的时候确实拒绝）。
+
+### 版本对照表（公开 demo ↔ 本地正式包）
+
+本仓库放的是**脱敏演示**，不是生产包。目录名与生产包的 `plugin.json: name` 一致；版本列标出该 demo 对应的生产包版本。
+
+| 公开目录 | 正式包 | 正式包版本 | 公开的是什么 |
+|---|---|---|---|
+| `packages/mes-agent-kit` | `mes-agent-kit` | v0.14.0 | 仅架构与契约演示 |
+| `packages/mes-triage-kit` | `mes-triage-kit` | v0.1.0 | 短板法计分演示 |
+| `packages/mes-report-kit` | `mes-report-kit` | v0.1.0 | 口径确认门演示 |
+| `packages/mes-insight-kit` | `mes-insight-kit` | v0.1.0 | 证据分级演示 |
+
+正式包含平台私有规范，**绝不在本仓库公开**，边界见 [docs/compliance.md](docs/compliance.md)。
 
 ## 「一内核」指什么
 
@@ -49,10 +62,10 @@ kernel 能力层
 └── tests/test_kernel.py          零依赖回归（只读安全 / 差集 / 断点 / 收口 / 可扩展）
 
 四形态
-├── packages/triage-kit/          排查证据链（demo + README）
-├── packages/report-kit/          报表三件套交付
-├── packages/insight-kit/         管理层只读分析
-└── packages/agent-kit/           四形态内核与路由
+├── packages/mes-triage-kit/          排查证据链（demo + README）
+├── packages/mes-report-kit/          报表三件套交付
+├── packages/mes-insight-kit/         管理层只读分析
+└── packages/mes-agent-kit/           四形态内核与路由
 
 工程说明
 ├── docs/ADR-001-monorepo.md      为什么用 monorepo 而不是四个独立仓库

@@ -37,7 +37,7 @@
 
 ```bash
 # 样例故意包含一条不合格口径，用来演示拦截
-python packages/report-kit/demo.py --sample
+python packages/mes-report-kit/demo.py --sample
 ```
 
 ```

@@ -28,10 +28,10 @@
 
 ```bash
 # 证据充分：应输出「可出结论」，置信度 = 最弱环节 0.90
-python packages/triage-kit/demo.py --sample
+python packages/mes-triage-kit/demo.py --sample
 
 # 证据不足：应输出「不下结论」，并列出 3 条阻塞理由
-python packages/triage-kit/demo.py --sample --weak
+python packages/mes-triage-kit/demo.py --sample --weak
 ```
 
 ```
@@ -49,4 +49,4 @@ python packages/triage-kit/demo.py --sample --weak
 ## 与内核的关系
 
 复用内核的步骤契约、证据分级、降级矩阵与报告渲染；本包只保留排查一个形态，
-越界请求（开发 / 报表）会明确拒绝并指向对应形态 —— 见 `../agent-kit/demo.py` 的越界判定。
+越界请求（开发 / 报表）会明确拒绝并指向对应形态 —— 见 `../mes-agent-kit/demo.py` 的越界判定。

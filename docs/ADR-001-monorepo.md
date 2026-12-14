@@ -45,7 +45,7 @@
 
 - 正面：契约一致性由结构保证，不靠人记得同步；回归一次覆盖四形态。
 - 负面：仓库体积大于单形态仓库；需要在顶层 README 明确导航。
-- 缓解：每个包目录有独立 README 与 `demo.py`，深链接可直接分享（如 `packages/report-kit`）。
+- 缓解：每个包目录有独立 README 与 `demo.py`，深链接可直接分享（如 `packages/mes-report-kit`）。
 
 ## 何时重新考虑
 

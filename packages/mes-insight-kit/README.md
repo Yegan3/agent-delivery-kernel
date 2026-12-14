@@ -27,7 +27,7 @@
 ## 跑一下
 
 ```bash
-python packages/insight-kit/demo.py --sample
+python packages/mes-insight-kit/demo.py --sample
 ```
 
 ```

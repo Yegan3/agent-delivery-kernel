@@ -36,13 +36,13 @@
 
 ```bash
 # 命中排查：路由到 mode3-triage
-python packages/agent-kit/demo.py --sample
+python packages/mes-agent-kit/demo.py --sample
 
 # 越界：报表请求被拒绝，并指向 report-kit
-python packages/agent-kit/demo.py --q "帮我做个良率看板"
+python packages/mes-agent-kit/demo.py --q "帮我做个良率看板"
 
 # 信息不足：不猜，反问补对象与现象
-python packages/agent-kit/demo.py --q "这个不行"
+python packages/mes-agent-kit/demo.py --q "这个不行"
 ```
 
 ```
